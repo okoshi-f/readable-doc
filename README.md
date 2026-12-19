@@ -6,11 +6,13 @@
 
 Node.jsが必要です。次を実行し、画面の質問に答えて導入先を選びます。
 
-    npx skills add okoshi-f/readable-doc
+    npx skills add okoshi-f/readable-doc#v0.1.0
 
 Claude Codeで、すべてのプロジェクトから使う場合は、次を実行します。
 
-    npx skills add okoshi-f/readable-doc --global --agent claude-code
+    npx skills add okoshi-f/readable-doc#v0.1.0 --global --agent claude-code
+
+`#` の後の `v0.1.0` は、導入する版の番号です。公開済みの版は、[Releases](https://github.com/okoshi-f/readable-doc/releases)で確認できます。
 
 ## 使う
 
@@ -40,17 +42,15 @@ Claude Codeで、すべてのプロジェクトから使う場合は、次を実
 
 ## 更新する
 
-導入したときと同じ範囲を指定して、更新します。
+新しい版の番号を付けて、導入コマンドをもう一度実行します。たとえば `v0.2.0` が公開されたら、次を実行します。
 
-プロジェクトの中に導入した場合は、そのプロジェクトのフォルダで次を実行します。
+    npx skills add okoshi-f/readable-doc#v0.2.0
 
-    npx skills update readable-doc --project
+`--global --agent claude-code` を付けて導入した場合は、更新するときにも付けます。
 
-`--global` を付けて導入した場合は、次を実行します。
+`npx skills update` では、新しい版になりません。導入したときに指定した版を使い続けるためです。
 
-    npx skills update readable-doc --global
-
-新しい版があると、導入先のファイルが置き換わります。導入先のファイルを直接書き換えていた場合、その変更は消えます。
+更新すると、導入先のファイルが置き換わります。導入先のファイルを直接書き換えていた場合、その変更は消えます。
 
 確認役の `first-reader` を `~/.claude/agents/` に登録している場合、その登録は更新されません。スキルを更新した後に、登録時と同じ `cp` コマンドをもう一度実行してください。
 
